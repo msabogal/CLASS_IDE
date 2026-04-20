@@ -1,6 +1,7 @@
 CLASS_rename.py
 CPU.py
 Makefile
+README.md
 __init__.py
 pyproject.toml
 setup.py

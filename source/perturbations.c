@@ -9279,14 +9279,9 @@ int perturbations_derivs(double tau,
 
           class_call(background_w_fld(pba,a,&w_fld,&dw_over_da_fld,&integral_fld), pba->error_message, ppt->error_message);
 
-          /**V_T = (1./3.)*(4./3.*pvecback[pba->index_bg_rho_g]*theta_g
-                        + pvecback[pba->index_bg_rho_b]*theta_b
-                        + pvecback[pba->index_bg_rho_cdm]*y[pv->index_pt_theta_cdm]
-                        + (1.+w_fld)*pvecback[pba->index_bg_rho_fld]*y[pv->index_pt_theta_fld])/(4./3. * pvecback[pba->index_bg_rho_g]
-                        + pvecback[pba->index_bg_rho_b]
-                      + pvecback[pba->index_bg_rho_cdm]  + (1.+w_fld)*pvecback[pba->index_bg_rho_fld]); **/
-          /**In reality is V_T=k*v_T/3**/
-          V_T = 0.0; // Approximation due to numerical reason, since cdm rest frame
+          /**In reality is V_T=k*v_T/3, where v_T is define in E.q 2.9 of 2303.08201**/
+          V_T = ppw->rho_plus_p_theta/ppw->rho_plus_p_tot/3.; // CDM rest frame
+          /**V_T = 0.0**/ // Numerical approximation is turned off now, although the results are similar.
 
           dy[pv->index_pt_delta_cdm] = -y[pv->index_pt_theta_cdm]
                                             -metric_continuity
@@ -9442,6 +9437,11 @@ int perturbations_derivs(double tau,
         /** START OF MODIFICATION 02.2026**/
         //Eqs. 3c-3d in 2408.12403
         if (pba->has_IDE == _TRUE_){
+
+          /**In reality is V_T=k*v_T/3, where v_T is define in E.q 2.9 of 2303.08201**/
+          V_T = ppw->rho_plus_p_theta/ppw->rho_plus_p_tot/3.; // CDM rest frame
+          /**V_T = 0.0**/ // Numerical approximation is turned off now, although the results are similar.
+
           dy[pv->index_pt_delta_fld] = -(1+w_fld)*(y[pv->index_pt_theta_fld]+metric_continuity)
                                            -3.*a_prime_over_a*(1.-w_fld)*(
                                                     y[pv->index_pt_delta_fld]
